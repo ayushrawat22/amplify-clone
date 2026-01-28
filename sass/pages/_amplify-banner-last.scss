@@ -1,0 +1,72 @@
+@use '../abstracts/colors' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+
+
+.amplify--last{
+    padding-top: px_to_rem(150px);
+    display: block;
+    height: 90vh;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background-color: $pink-200;
+    position: relative;
+    color: $blue-100;
+    text-align: center;
+    overflow: hidden; /* prevent content from overlapping footer */
+
+    >h2{
+        margin-top: px_to_rem(150px);
+        font-family: $font-main;
+        font-size: px_to_rem(300px);
+        font-weight: 900;
+        margin: 0;
+        line-height: 1;
+    }
+
+    &__banner{
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0; 
+        background: $yellow;
+        z-index: 10;
+        padding: px_to_rem(28px) 0;
+        display: flex;
+        justify-content: center;
+        box-shadow: 0 -px_to_rem(6px) px_to_rem(18px) rgba(0,0,0,0.06);
+        border-top-left-radius: px_to_rem(10000px);
+        border-top-right-radius: px_to_rem(10000px);
+        
+        .banner__container{
+            background: transparent;
+            padding: 0 px_to_rem(24px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: px_to_rem(1200px);
+            font-family: $font-two;
+        }
+
+        .banner__eyebrow{
+            font-size: px_to_rem(12px);
+            color: $pink-150;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: px_to_rem(2px);
+            margin-bottom: px_to_rem(6px);
+        }
+
+        .banner__title{
+            margin: 0;
+            font-family: $font-two;
+            font-size: px_to_rem(36px);
+            color: $pink-150;
+            font-weight: 800;
+            line-height: 1;
+        }
+    }
+}

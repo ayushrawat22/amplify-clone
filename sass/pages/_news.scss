@@ -1,0 +1,56 @@
+@use '../abstracts/colors' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+
+
+.news--heading{
+    text-align: center;
+    font-family: $font-two;
+    font-size: px_to_rem(80px);
+    color: $pink-200;
+    padding-top: px_to_rem(150px);
+    padding-bottom: px_to_rem(100px); 
+}
+.news--carousel{  //took help form https://www.youtube.com/watch?v=KD1Yo8a_Qis
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+
+    &__track{
+        display: flex;
+        gap: px_to_rem(24px);
+        align-items: stretch;
+        animation: carousel-scroll 18s linear infinite;
+    }
+
+   
+    .carousel{
+        flex: 0 0 30vw;
+        min-width: 30vw;
+        box-sizing: border-box;
+    }
+
+    &:hover .news--carousel__track,
+    &:focus-within .news--carousel__track{ animation-play-state: paused; }
+
+
+    @keyframes carousel-scroll{
+        0%{ transform: translateX(0); }
+        100%{ transform: translateX(-50%); }
+    }
+}
+
+
+.news--carousel__1{
+    @include news_cards($pink-100, $font-main, $font-two, $pink-200);
+}
+.news--carousel__2{
+    @include news_cards($green-100, $font-main, $font-two, $green-200);
+}
+.news--carousel__3{
+    @include news_cards($blue-100, $font-main, $font-two, $blue-200);
+}
+.news--carousel__4{
+    @include news_cards($pink-100, $font-main, $font-two, $pink-200);
+}

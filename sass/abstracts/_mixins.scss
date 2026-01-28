@@ -1,0 +1,99 @@
+@use './functions' as *;
+
+
+@mixin center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin arrowAnimation
+{
+  @keyframes arrowAnimation 
+  {                                 
+  
+  0% {
+    transform: translate(0, 0) rotate(45deg);
+    opacity: 1;
+  }
+
+  40% {
+    transform: translate(22px, -22px) rotate(45deg);
+    opacity: 0;
+  }
+
+  41% {
+    transform: translate(-22px, 22px) rotate(45deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translate(0, 0) rotate(45deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(45deg);
+    opacity: 1;
+  }
+}
+}
+
+@mixin animation_three-border-round($pixels:65px) {
+    border-bottom-left-radius: px_to_rem($pixels);
+    border-top-left-radius: px_to_rem($pixels);
+    border-bottom-right-radius: px_to_rem($pixels);
+    >svg:hover{
+      @include arrowAnimation();
+    }
+}
+@mixin animation_one-border-round($pixels:65px) {
+    border-bottom-left-radius: px_to_rem($pixels);
+}
+
+@mixin news_cards($background, $fontmain, $fonttwo, $paracolor){
+  background-color: $background;
+    height: 40vh ;
+    width: 33vw ;
+    border-top-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+    &:hover{
+        @include animation_three-border-round(80px);
+        transition: ease-in-out 0.3s;
+    }
+    >h5{
+        font-family: $fontmain;
+        font-size: px_to_rem(15px);
+        color: $paracolor;
+        padding-left: px_to_rem(16px);
+        padding-top: px_to_rem(32px);
+        padding-bottom: px_to_rem(16px);
+        margin-bottom: px_to_rem(30px);
+    }
+
+    >p{
+        font-family: $fonttwo;
+        padding-left: px_to_rem(16px);
+        font-size: px_to_rem(30px);
+        color: $paracolor;
+        font-weight: 800;
+    }
+}
+
+
+@mixin people_card($img_color, $back_color: $white) {
+    .people__card--back {
+        background-color: $back_color;
+        color: $img_color;
+        text-align: left;
+        scrollbar-color: $img_color transparent;
+        scrollbar-width: thin;
+    }
+
+    .people__card--image {
+        background-color: $img_color;
+        object-fit: contain;
+        width: 100%;
+        display: block;
+    }
+}

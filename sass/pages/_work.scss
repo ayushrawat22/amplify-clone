@@ -1,0 +1,118 @@
+@use '../abstracts/colors' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+
+
+.work{
+    background-color: $pink-200;
+}
+
+.work--heading{
+    background-color: $pink-200;
+    color: $blue-100;
+    font-family: $font-two;
+    padding-top: px_to_rem(150px);
+
+    &__bold{
+        padding-top: px_to_rem(150px);
+        padding-left: px_to_rem(50px);
+        padding-left: px_to_rem(50px);
+        padding-bottom: px_to_rem(50px);
+        font-size: px_to_rem(110px);
+        margin: 0;
+        padding-top: px_to_rem(20px);
+    }
+
+    .work--cta{
+    padding-top: px_to_rem(50px);
+    padding-left: px_to_rem(50px);
+    padding-left: px_to_rem(50px);
+    padding-bottom: px_to_rem(20px);
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: px_to_rem(24px);
+
+
+    }
+
+    .work--paragraph{
+        color: $pink-text-light;
+        font-family: $font-main;
+        font-size: px_to_rem(31px);
+        padding-right: px_to_rem(480px);
+        margin: 0;
+        flex: 1;
+    }
+
+    .work--cta__link{
+        display: flex;
+        align-items: center;
+        background-color: $pink-text-light;
+        text-decoration: none;
+        margin-right: px_to_rem(16px);
+        width: px_to_rem(150px);
+        
+
+        &-paragraph{
+            color: $pink-200;
+            font-size: px_to_rem(20px);
+            padding: px_to_rem(16px) px_to_rem(24px);
+            margin: 0;
+            padding-bottom: px_to_rem(20px);
+            font-weight: 900;
+        }
+    }
+}
+
+.seek-logo,.spark-logo, .solve-logo {
+    filter: invert(89%) sepia(83%) saturate(1113%) hue-rotate(90deg) brightness(103%) contrast(106%);
+} // found a site where you can get the code for logo color changing
+
+
+.work--heading__boxes{
+    padding-top: px_to_rem(32px);
+    padding-left: px_to_rem(20px);
+    display: flex;
+    flex-direction: column;
+    gap: px_to_rem(24px);
+    border-color: $blue-100;
+    border-left: 0;
+    border-top-left-radius: px_to_rem(40px);
+    border-top-right-radius: px_to_rem(40px);
+    text-wrap: wrap;
+    border-bottom: 0;
+    position: relative;
+    height: px_to_rem(320px);
+    border: 2px solid $cyan;
+    border-bottom: 0;
+    border-top-right-radius: px_to_rem(32px);
+    border-top-left-radius: px_to_rem(32px);
+
+    &-bold{
+        font-family: $font-two;
+        font-size: px_to_rem(80px);
+        color: $blue-100;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    &-image{
+        height: px_to_rem(64px);
+        width: auto;
+        margin-left: px_to_rem(16px);
+    }
+
+    &-paragraph{
+        font-size: px_to_rem(30px);
+        font-weight: 500;
+        font-family: $font-main;
+        color: $pink-text-light;
+        margin: 0;
+        max-width: 50%;
+        align-self: flex-end;
+    }
+}

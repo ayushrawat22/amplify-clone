@@ -1,0 +1,10 @@
+@use '../abstracts/colors' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+
+.footer__container{
+    color: $yellow;
+    background-color: $yellow;
+    position: relative;
+}

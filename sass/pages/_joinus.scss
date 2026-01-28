@@ -1,0 +1,100 @@
+@use '../abstracts/colors' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+
+ 
+.last--text{
+        max-width: px_to_rem(1400px);
+        margin: px_to_rem(30px) auto 0;
+        padding: px_to_rem(16px) px_to_rem(80px) 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(255,255,255,0.06);
+
+        &__left{ 
+            margin: 0;
+             color: $pink-text-light;
+             font-size: px_to_rem(20px);
+            font-family: $font-two; 
+            
+        }
+        &__right
+        { 
+            text-align: right; 
+        }
+    }
+
+.join-us{
+    margin-top: px_to_rem(100px);
+    background: $pink-200;
+    color: $pink-text-light;
+    border-radius: px_to_rem(80px) px_to_rem(80px) 0 0;
+    padding: px_to_rem(64px) 0 px_to_rem(48px);
+
+    .join-us--container{
+        max-width: px_to_rem(1400px);
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: px_to_rem(40px);
+        align-items: flex-start;
+
+        &__left-heading{
+            font-family: $font-two;
+            font-size: px_to_rem(40px);
+            margin: 0 0 px_to_rem(24px);
+            color: $pink-text-light;
+            font-weight: 700;
+        }
+    }
+
+    .socials{
+        display: flex;
+        gap: px_to_rem(16px);
+        margin-bottom: px_to_rem(24px);
+        align-items: center;
+
+        &-image{
+            width: px_to_rem(40px);
+            height: px_to_rem(40px);
+            padding: px_to_rem(8px);
+            display: block;
+            object-fit: contain;
+        }
+    }
+
+    .socials--text{
+        margin-top: px_to_rem(8px);
+        &__link{
+            color: $pink-text-light;
+            text-decoration: none;
+            font-family: $font-two;
+            font-size: px_to_rem(20px);
+            font-weight: 500;
+            display: block;
+            margin-bottom: px_to_rem(8px);
+        }
+        &__paragraph{
+             margin: 0 0 px_to_rem(8px); color: $pink-text-light;
+             font-family: $font-two;
+         }
+    }
+
+    .join-us--container__right{
+        .join-us--container__right-text{
+            font-family: $font-two;
+                margin: 0;
+                font-size: px_to_rem(20px);
+                color: #ffc7ff;
+                max-width: px_to_rem(560px);
+                line-height: 1.6;
+        }
+    }
+
+
+.socials-image{
+    filter: invert(80%) sepia(91%) saturate(1525%) hue-rotate(205deg) brightness(105%) contrast(106%);
+}
+}

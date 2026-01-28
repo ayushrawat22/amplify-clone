@@ -1,0 +1,30 @@
+@use '../abstracts/colors' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+
+.wrapper {
+    width: 100vw;
+    height: 100vh;
+}
+
+.header {
+    width: 100vw;
+    background-color: transparent;
+}
+
+.header__nav {
+    width: px_to_rem(280.44px);
+    height: px_to_rem(136.7px);
+    padding: px_to_rem(22.2725px) px_to_rem(18.8277px);
+    background-color: $pink-200;
+    border-bottom-right-radius: px_to_rem(57.3677px);
+    font-family: $font-main;
+    color: $blue-100;
+    font-size: 3.3rem;
+    font-weight: 700;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    @include center;
+}

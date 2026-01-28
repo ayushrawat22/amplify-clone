@@ -1,0 +1,98 @@
+@use '../abstracts/colors' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+
+
+.card--group {
+    height: 100vh;
+    width: 100%;
+    gap: px_to_rem(5px);
+    padding: 0 px_to_rem(32px);
+    border-bottom-left-radius: px_to_rem(180px);
+    border-bottom-right-radius: px_to_rem(180px);
+
+    &__heading-h2{
+        font-family: $font-two;
+        font-weight: 800;
+        font-size: px_to_rem(86.13px);
+        color: $pink-200;
+        @include center;
+    }
+    
+    &>&__inner {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        gap: px_to_rem(10px);
+        padding-top: px_to_rem(60px);
+
+        &>.card {
+            height: px_to_rem(500px);
+            width: px_to_rem(500px);
+            position: relative;
+            @include animation_three-border-round(90px);
+
+            &:hover {
+                transition: ease-in-out 0.3s;
+                @include animation_three-border-round(100px);
+            }
+
+            .card--text {
+                font-family: $font-two;
+                font-weight: 800;
+                font-size: px_to_rem(32px);
+                letter-spacing: px_to_rem(-0.368px);
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: center;
+                padding-left: px_to_rem(10px);
+            
+                &__paragraph{ 
+                    font-family: $font-two;
+                    font-weight: 700;
+                    font-size: px_to_rem(70px);
+                    line-height: 1.1;
+                    letter-spacing: px_to_rem(-1.2px);
+                    padding-left: px_to_rem(15px);
+                }
+            }
+
+            >.arrow {
+                position: absolute;
+                top: 0;
+                right: 0;
+            }
+
+            >.arrow--text {
+                transform: rotate(-90deg);
+                font-family: $font-two;
+                font-weight: 800;
+                font-size: px_to_rem(32px);
+                letter-spacing: px_to_rem(-0.368px);
+            }
+
+            >.arrow>svg {
+                width: px_to_rem(90px);
+                height: px_to_rem(90px);
+                position: absolute;
+                top: px_to_rem(5px);
+                right: px_to_rem(5px);
+            }
+        }
+    }
+
+}
+
+
+.arrow--text {
+    font-family: $font-two;
+    font-weight: 800;
+    font-size: px_to_rem(32px);
+    letter-spacing: px_to_rem(-0.368px);
+    position: absolute;
+    top: px_to_rem(128px);
+    right: px_to_rem(0px);
+    transform: rotate(270deg);
+} 

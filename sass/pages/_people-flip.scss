@@ -1,0 +1,146 @@
+
+@use '../abstracts/colors' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+
+
+.people-section {
+    padding: 0 1rem;
+    padding-bottom: 1rem;
+
+    &>&--heading {
+        padding: px_to_rem(45px);
+        font-family: $font-two;
+            font-weight: 800;
+            font-size: px_to_rem(51.13px);
+            color: $pink-200;
+            @include center;
+            letter-spacing: px_to_rem(-2.04636px);
+            line-height: px_to_rem(56.275px);
+            text-wrap-mode: wrap;
+    }
+
+    .people__card {
+        background-color: transparent;
+        perspective: 1000px;
+        height: 100%;
+        width: 100%;
+        aspect-ratio: 1 / 1; 
+        z-index: 1;
+        position: relative;
+    }
+
+    // Wrapper (Rotates)
+    .people__card--inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 600ms cubic-bezier(.77, 0, .175, 1);
+        transform-style: preserve-3d;
+        transform: translateZ(calc($depth * -1)); // Initial position
+    }
+
+    // Hover Effect
+    .people__card:hover .people__card--inner {
+        transform: translateZ(calc($depth * -1)) rotateY(-90deg);
+    }
+
+    // Front (Image)
+    .people__card--front {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: $grey;
+        transform: translateZ($depth); // Push forward
+    }
+
+    // Back/Side (Bio)
+    .people__card--back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        padding: 10px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        text-align: left;
+        padding: px_to_rem(22px);
+        
+        // Rotate 90deg and push forward
+        transform: rotateY(90deg) translateZ($depth);
+        z-index: 2;
+
+        &-heading {
+            font-family: $font-main;
+            font-size: px_to_rem(30.5387px);
+            font-weight: 900;
+            letter-spacing: px_to_rem(-0.610773px);
+            line-height: px_to_rem(41.2272px);
+            text-transform: uppercase;
+            width: 100%;
+            margin-bottom: px_to_rem(100px);
+        }
+
+        &-paragraph {
+            font-family: $font-two;
+            font-size: px_to_rem(20px);
+            font-weight: 550;
+            display: block;
+            letter-spacing: px_to_rem(-0.368px);
+            line-height: px_to_rem(27.6px);
+            text-size-adjust: 100%;
+            overflow-y: auto;
+        }
+    }
+
+    >.people__container {
+        // height: 100%;
+        display: grid;
+        overflow-y: hidden;
+        grid-template-columns: repeat(4, 1fr);
+
+        >.people__card--1 {
+            @include people_card($pink-200, $pink-100);
+        }
+
+        >.people__card--2 {
+            @include people_card($green-300, $green-100);
+        }
+
+        >.people__card--3 {
+            @include people_card($pink-150, $yellow);
+        }
+
+        >.people__card--4 {
+            @include people_card($blue-200, $cyan);
+        }
+
+        >.people__card--5 {
+            @include people_card($pink-150, $yellow);
+        }
+
+        >.people__card--6 {
+            @include people_card($blue-200, $cyan);
+        }
+
+        >.people__card--7 {
+            @include people_card($pink-200, $pink-100);
+        }
+
+        >.people__card--8 {
+            @include people_card($green-300, $green-100);
+        }
+    }
+
+}
